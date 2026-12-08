@@ -74,6 +74,76 @@ section h3 {
   margin-bottom: 8px;
 }
 
+.participants-section {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-left: 3px solid #3949ab;
+  border-radius: 0 5px 5px 0;
+  background-color: #eef1ff;
+}
+
+.participants-section h5 {
+  margin-bottom: 6px;
+  color: #1a237e;
+  font-size: 0.95rem;
+}
+
+.participants-list {
+  padding-left: 0;
+  color: #444;
+  list-style: none;
+}
+
+.participants-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+
+.participant-remove-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border-radius: 50%;
+  background-color: transparent;
+  color: #6b7280;
+}
+
+.participant-remove-button:hover {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.participant-remove-button:focus-visible {
+  outline: 2px solid #3949ab;
+  outline-offset: 2px;
+}
+
+.participant-remove-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.participant-remove-button svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.participants-list .participants-empty {
+  color: #666;
+  font-style: italic;
+}
+
 .form-group {
   margin-bottom: 15px;
 }
@@ -106,6 +176,42 @@ button {
 
 button:hover {
   background-color: #3949ab;
+}
+
+dialog {
+  width: min(100% - 32px, 420px);
+  margin: auto;
+  padding: 28px;
+  border: none;
+  border-radius: 14px;
+  color: #333;
+  text-align: center;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+}
+
+dialog::backdrop {
+  background-color: rgba(26, 35, 126, 0.5);
+  backdrop-filter: blur(2px);
+}
+
+.dialog-emoji {
+  margin-bottom: 8px;
+  font-size: 2.5rem;
+  line-height: 1.2;
+}
+
+dialog h2 {
+  margin-bottom: 8px;
+  color: #1a237e;
+}
+
+dialog p {
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+
+dialog button {
+  min-width: 90px;
 }
 
 .message {
