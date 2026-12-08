@@ -178,6 +178,42 @@ button:hover {
   background-color: #3949ab;
 }
 
+dialog {
+  width: min(100% - 32px, 420px);
+  margin: auto;
+  padding: 28px;
+  border: none;
+  border-radius: 14px;
+  color: #333;
+  text-align: center;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+}
+
+dialog::backdrop {
+  background-color: rgba(26, 35, 126, 0.5);
+  backdrop-filter: blur(2px);
+}
+
+.dialog-emoji {
+  margin-bottom: 8px;
+  font-size: 2.5rem;
+  line-height: 1.2;
+}
+
+dialog h2 {
+  margin-bottom: 8px;
+  color: #1a237e;
+}
+
+dialog p {
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+
+dialog button {
+  min-width: 90px;
+}
+
 .message {
   margin-top: 20px;
   padding: 10px;

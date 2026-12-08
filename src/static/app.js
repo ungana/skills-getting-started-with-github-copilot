@@ -3,6 +3,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const activitySelect = document.getElementById("activity");
   const signupForm = document.getElementById("signup-form");
   const messageDiv = document.getElementById("message");
+  const removedDialog = document.getElementById("participant-removed-dialog");
+  const removedDialogMessage = document.getElementById("participant-removed-message");
+  const removedDialogOk = document.getElementById("participant-removed-ok");
+
+  removedDialogOk.addEventListener("click", () => removedDialog.close());
+  removedDialog.addEventListener("cancel", (event) => event.preventDefault());
+  removedDialog.addEventListener("close", () => activitySelect.focus());
 
   // Function to fetch activities from API
   async function fetchActivities() {
@@ -63,10 +70,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
 
                 await fetchActivities();
-                messageDiv.textContent = result.message;
-                messageDiv.className = "success";
-                messageDiv.classList.remove("hidden");
-                setTimeout(() => messageDiv.classList.add("hidden"), 5000);
+                removedDialogMessage.textContent = result.message;
+                removedDialog.showModal();
               } catch (error) {
                 messageDiv.textContent = error.message || "Failed to unregister. Please try again.";
                 messageDiv.className = "error";
